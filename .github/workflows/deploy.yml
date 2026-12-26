@@ -41,6 +41,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          
+      - name: Fix Cloudflare Workers Types version
+        run: |
+          npm pkg set 'devDependencies.@cloudflare/workers-types=^5.20261223.1'
+          
 
       - name: Install dependencies
         run: npm install
